@@ -7,7 +7,7 @@
 
 > **2026-12-31부터 dcpg.site에는 어!국수 길안내(`eoguksu/`)만 나옵니다.**
 > DCPG 사이트 파일(`index.html`, `src/`, `public/`)은 그대로 있습니다.
-> 되돌리려면 `vercel.json`을 지우고 push하세요. 교체 직전 상태는 태그 `dcpg-studio-backup`입니다.
+> 되돌리려면 `vercel.json`을 지우고 push하세요. 교체 직전 상태는 브랜치 `dcpg-studio-backup`입니다.
 
 ---
 
