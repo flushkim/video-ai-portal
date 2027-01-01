@@ -459,7 +459,7 @@ function look_(a=yaw,p=pos){let b=-1e9;for(const o of[2.35,-2.35,2.8,-2.8,1.9,-1
 const ROOM=[[5,-4.2,13.2,.2],[11.2,0,12.9,.7],[10.72,.35,12.42,9.95],[5.0,9.65,12.4,11.8],[5.0,11.7,9.8,16.5],[9.45,11.4,10.45,12.9]];
 const inside=(x,y)=>ROOM.some(r=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]);
 // 글자를 동작으로
-const VERB=[[/박수|짝짝/,()=>play('clap')],[/손.*들|저요/,()=>play('raise')],[/만세/,()=>play('hooray')],[/허리.*손/,()=>play('hips')],[/팔짱/,()=>play('cross')],[/하트|사랑/,()=>play('heart')],[/경례|충성/,()=>play('salute')],[/부탁|빌어|제발|싹싹/,()=>play('please')],[/매워|더워|부채/,()=>play('hot')],[/배 ?불|배.*문질|맛있/,()=>play('belly')],[/고민|생각/,()=>play('think')],[/부끄|입.*가리|수줍/,()=>play('shy')],[/파이팅|화이팅|힘내/,()=>play('fight')],
+const VERB=[[/박수|짝짝/,()=>play('clap')],[/손(을)? ?(번쩍 ?)?들|저요/,()=>play('raise')],[/만세/,()=>play('hooray')],[/허리.*손/,()=>play('hips')],[/팔짱/,()=>play('cross')],[/하트|사랑/,()=>play('heart')],[/경례|충성/,()=>play('salute')],[/부탁|빌어|제발|싹싹/,()=>play('please')],[/매워|더워|부채/,()=>play('hot')],[/배 ?불|배.*문질|맛있/,()=>play('belly')],[/고민|생각/,()=>play('think')],[/부끄|입.*가리|수줍/,()=>play('shy')],[/파이팅|화이팅|힘내/,()=>play('fight')],
  [/멈춰|멈추|정지|그만|스톱|stop/i,()=>{ACTS.forEach(A=>A.end=1);if(seat){stand();return;}mode='pause';ui();return false;}],
  [/일어나|일어서|stand/i,()=>seat?stand():false],[/앉|sit/i,()=>sit()],
  [/(두|양).?손.*흔|여기요|저기요/,()=>play('wave2')],[/손.*흔|안녕|잘 ?가|바이|wave|hi\b|hello/i,()=>play('wave')],[/인사|절|감사|고맙|bow/i,()=>play('bow')],
@@ -468,7 +468,7 @@ const VERB=[[/박수|짝짝/,()=>play('clap')],[/손.*들|저요/,()=>play('rais
  [/으쓱|몰라|글쎄|shrug/i,()=>play('shrug')],[/주먹|펀치|권투|때려|punch/i,()=>play('punch')],[/발차기|차기|발로 ?차|kick/i,()=>play('kick')],[/주워|줍|집어|pick/i,()=>play('pickup')],
  [/쓸|빗자루|청소|sweep/i,()=>play('sweep')],[/닦|유리창|wash/i,()=>play('wash')],[/마셔|마시|물 ?먹|음료|drink/i,()=>play('drink')],[/먹|국수|식사|eat/i,()=>play('eat')],[/썰|요리|칼질|cook/i,()=>play('cook')],
  [/계산|결제|돈 ?내|pay/i,()=>play('pay')],[/전화|phone/i,()=>play('phone')],[/사진|촬영|찍/,()=>play('photo')],[/타자|노트북|컴퓨터|type/i,()=>play('type')],[/머리 ?(빗|만)|빗어|comb/i,()=>play('comb')],
- [/악수|shake hand/i,()=>play('shake')],[/까꿍/,()=>play('peek')],[/웃|laugh/i,()=>play('laugh')],[/울어|울다|우는|슬퍼해|cry/i,()=>play('cry')],[/신나|기뻐|야호|happy/i,()=>play('happy')],[/가리|설명|저쪽|이쪽|point/i,()=>play('point')],
+ [/악수|shake hand/i,()=>play('shake')],[/까꿍/,()=>play('peek')],[/웃|laugh/i,()=>play('laugh')],[/울어|울다|우는|슬퍼해|cry/i,()=>play('cry')],[/신나(?!게)|기뻐|야호|happy/i,()=>play('happy')],[/가리|설명|저쪽|이쪽|point/i,()=>play('point')],
  [/끄덕|네$|응$|yes|nod/i,()=>{FX={n:'nod',t:0,d:2.2};}],[/도리|아니|고개.*저|no\b/i,()=>{FX={n:'no',t:0,d:2.4};}],[/갸우뚱/,()=>{FX={n:'tilt',t:0,d:2};}],[/두리번|둘러/,()=>{FX={n:'around',t:0,d:4.6};}],[/왼쪽.*봐/,()=>{FX={n:'left',t:0,d:2.2};}],[/오른쪽.*봐/,()=>{FX={n:'right',t:0,d:2.2};}],[/위.*봐|천장/,()=>{FX={n:'up',t:0,d:2.2};}],[/아래.*봐|바닥.*봐/,()=>{FX={n:'down',t:0,d:2.2};}],
  [/뒤.*돌|돌아서/,()=>{manual=true;mode='drive';yaw+=Math.PI;camYaw+=Math.PI;orbit+=Math.PI;ui();return false;}],
  [/앞 ?홀.*가/,()=>{manual=false;setDest(Z[0]);return false;}],[/윗단.*가/,()=>{manual=false;setDest(Z[1]);return false;}],[/안쪽.*가/,()=>{manual=false;setDest(Z[2]);return false;}]];
